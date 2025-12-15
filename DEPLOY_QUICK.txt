@@ -1,0 +1,68 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║     PYTHONANYWHERE DEPLOYMENT - QUICK REFERENCE                  ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+🔗 ACCOUNT SETUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Go to: https://www.pythonanywhere.com/
+2. Sign up for FREE "Beginner account"
+3. Verify email
+
+📤 UPLOAD CODE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Option 1: Zip your MpOnline folder and upload via "Files" tab
+Option 2: Use Git (if you have GitHub repo)
+
+⚙️ BASH CONSOLE COMMANDS (Copy-paste these)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+cd ~/MpOnline
+python3.10 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+mkdir -p static/uploads/customers
+chmod -R 755 static/uploads
+
+🌐 WEB APP CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Web tab → Add new web app
+2. Manual configuration → Python 3.10
+3. Virtualenv: /home/YOUR_USERNAME/MpOnline/venv
+4. WSGI file → Edit and paste the code from PYTHONANYWHERE_DEPLOY.md
+5. Static files:
+   URL: /static/
+   Directory: /home/YOUR_USERNAME/MpOnline/static/
+6. Click "Reload"
+
+✅ YOUR APP URL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+https://YOUR_USERNAME.pythonanywhere.com
+
+⚠️ IMPORTANT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- NO LOGIN = Anyone with URL can access
+- Don't share URL on social media
+- Give only to trusted staff
+- Data is persistent (database & files saved)
+
+📝 FULL GUIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+See: PYTHONANYWHERE_DEPLOY.md for detailed step-by-step instructions
+
+🔄 TO UPDATE APP LATER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Upload new files via Files tab
+2. Go to Web tab
+3. Click "Reload" button
+
+💰 COST: $0/MONTH (Free Forever)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Free tier includes:
+- 1 web app
+- 512MB storage
+- Python 3.10
+- SQLite database
+- Enough for small cyber café!
+
+════════════════════════════════════════════════════════════════════

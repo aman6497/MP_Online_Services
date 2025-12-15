@@ -1,0 +1,156 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║        MP ONLINE / CYBER CAFÉ MANAGEMENT SYSTEM                  ║
+║        Internal Staff Tool - Quick Start Guide                   ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════
+  OPTION 1: QUICK START (Easiest)
+═══════════════════════════════════════════════════════════════════
+
+1. Double-click on "start.bat" file
+2. Wait for the server to start
+3. Open browser and go to: http://localhost:5000
+
+═══════════════════════════════════════════════════════════════════
+  OPTION 2: MANUAL START
+═══════════════════════════════════════════════════════════════════
+
+1. Open PowerShell in this folder
+2. Run: python app.py
+3. Open browser and go to: http://localhost:5000
+
+═══════════════════════════════════════════════════════════════════
+  FIRST TIME SETUP
+═══════════════════════════════════════════════════════════════════
+
+If Flask is not installed:
+  pip install -r requirements.txt
+
+═══════════════════════════════════════════════════════════════════
+  ACCESS FROM OTHER COMPUTERS
+═══════════════════════════════════════════════════════════════════
+
+1. Find your PC's IP address:
+   - Open PowerShell
+   - Run: ipconfig
+   - Look for "IPv4 Address" (e.g., 192.168.1.100)
+
+2. From other devices on same network, open:
+   http://YOUR_PC_IP:5000
+   (Replace YOUR_PC_IP with actual IP)
+
+═══════════════════════════════════════════════════════════════════
+  BASIC USAGE
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: Add Customer
+  → Click "Add Customer" button
+  → Enter name and mobile number
+  → Upload photo (optional)
+  → Click "Add Customer"
+
+STEP 2: Add Work
+  → Click on customer card
+  → Click "Add Work" button
+  → Select work type (MP Online, PAN, etc.)
+  → Select status
+  → Enter staff name
+  → Click "Add Work"
+
+STEP 3: Upload Documents
+  → In customer details page
+  → Click "Upload Document" button
+  → Select document type
+  → Choose file (PDF, JPG, PNG)
+  → Click "Upload"
+
+STEP 4: Share via WhatsApp
+  → Click "Share on WhatsApp" on any document
+  → WhatsApp opens with shareable link
+  → Send to customer
+
+═══════════════════════════════════════════════════════════════════
+  DASHBOARD FEATURES
+═══════════════════════════════════════════════════════════════════
+
+SEARCH:
+  → Type customer name or mobile number
+  → Results filter automatically
+
+SORT:
+  → Name A–Z / Z–A
+  → Newest First / Oldest First
+
+GROUP:
+  → By Work Type
+  → By Status
+
+═══════════════════════════════════════════════════════════════════
+  STATUS COLORS
+═══════════════════════════════════════════════════════════════════
+
+🔴 Red Badge    = Pending    (Work not yet submitted)
+🟡 Yellow Badge = Submitted  (Work submitted, awaiting completion)
+🟢 Green Badge  = Completed  (Work finished)
+
+═══════════════════════════════════════════════════════════════════
+  KEYBOARD SHORTCUTS
+═══════════════════════════════════════════════════════════════════
+
+Ctrl + K      → Focus search box
+Escape        → Clear search
+
+═══════════════════════════════════════════════════════════════════
+  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+Problem: "Flask not found"
+Solution: pip install Flask
+
+Problem: "Port already in use"
+Solution: Close other programs using port 5000
+
+Problem: "Can't upload files"
+Solution: Check file size (max 16MB) and format (PDF, JPG, PNG)
+
+Problem: Database errors
+Solution: Delete database.db and restart (will lose data!)
+
+═══════════════════════════════════════════════════════════════════
+  FILE LOCATIONS
+═══════════════════════════════════════════════════════════════════
+
+Database:         database.db
+Customer Photos:  static/uploads/customers/<id>/
+Documents:        static/uploads/customers/<id>/
+
+═══════════════════════════════════════════════════════════════════
+  BACKUP RECOMMENDATION
+═══════════════════════════════════════════════════════════════════
+
+Regularly backup these:
+  1. database.db (customer data)
+  2. static/uploads/customers/ (all photos and documents)
+
+═══════════════════════════════════════════════════════════════════
+  SYSTEM REQUIREMENTS
+═══════════════════════════════════════════════════════════════════
+
+✓ Python 3.8 or higher
+✓ Modern web browser (Chrome, Firefox, Edge)
+✓ 100MB free disk space (minimum)
+✓ Local network (for multi-device access)
+
+═══════════════════════════════════════════════════════════════════
+  SUPPORT
+═══════════════════════════════════════════════════════════════════
+
+For help, refer to README.md for detailed documentation.
+
+═══════════════════════════════════════════════════════════════════
+
+                    🎉 Happy Managing! 🎉
+
+═══════════════════════════════════════════════════════════════════

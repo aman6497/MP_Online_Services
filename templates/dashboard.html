@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahu Mp Online Services - Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- TOP HEADER -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="header-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="store-name mb-2">Sahu Mp Online Services</h1>
+                    <p class="subtitle mb-0">Internal Customer Management System</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <a href="{{ url_for('add_customer') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-person-plus"></i> Add Customer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- CONTROL BAR -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="control-bar">
+        <div class="container">
+            <form method="GET" action="{{ url_for('dashboard') }}" id="filterForm">
+                <div class="row g-3">
+                    <!-- Search -->
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="search" 
+                                   placeholder="Search by name or mobile..." 
+                                   value="{{ search_query }}"
+                                   onchange="document.getElementById('filterForm').submit()">
+                        </div>
+                    </div>
+
+                    <!-- Sort -->
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <label class="input-group-text">
+                                <i class="bi bi-sort-down"></i> Sort
+                            </label>
+                            <select class="form-select" 
+                                    name="sort" 
+                                    onchange="document.getElementById('filterForm').submit()">
+                                <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest First</option>
+                                <option value="oldest" {% if sort_by == 'oldest' %}selected{% endif %}>Oldest First</option>
+                                <option value="name_asc" {% if sort_by == 'name_asc' %}selected{% endif %}>Name A–Z</option>
+                                <option value="name_desc" {% if sort_by == 'name_desc' %}selected{% endif %}>Name Z–A</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Group -->
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <label class="input-group-text">
+                                <i class="bi bi-grid-3x3"></i> Group
+                            </label>
+                            <select class="form-select" 
+                                    name="group" 
+                                    onchange="document.getElementById('filterForm').submit()">
+                                <option value="none" {% if group_by == 'none' %}selected{% endif %}>None</option>
+                                <option value="work_type" {% if group_by == 'work_type' %}selected{% endif %}>Group by Work Type</option>
+                                <option value="status" {% if group_by == 'status' %}selected{% endif %}>Group by Status</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- CUSTOMER CARDS -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="container my-4">
+        {% for group_name, customers in grouped_customers.items() %}
+            {% if group_by != 'none' %}
+                <h3 class="group-heading">{{ group_name }} <span class="badge bg-secondary">{{ customers|length }}</span></h3>
+            {% endif %}
+
+            <div class="row">
+                {% if customers|length == 0 %}
+                    <div class="col-12">
+                        <div class="alert alert-info text-center">
+                            <i class="bi bi-info-circle"></i> No customers found. Click "Add Customer" to get started.
+                        </div>
+                    </div>
+                {% else %}
+                    {% for customer in customers %}
+                        <div class="col-md-6 col-lg-4 col-xl-3 mb-4">
+                            <div class="card customer-card h-100" onclick="window.location.href='{{ url_for('customer_detail', customer_id=customer['id']) }}'">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <!-- Customer Photo -->
+                                        <div class="customer-photo me-3">
+                                            {% if customer['photo'] %}
+                                                <img src="{{ url_for('static', filename='uploads/customers/' + customer['photo']|replace('\\', '/')) }}" 
+                                                     alt="{{ customer['name'] }}" 
+                                                     class="rounded-circle"
+                                                     onerror="this.src='https://via.placeholder.com/60?text={{ customer['name'][0] }}'">
+                                            {% else %}
+                                                <div class="placeholder-photo">
+                                                    {{ customer['name'][0].upper() }}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <!-- Customer Name -->
+                                        <div class="flex-grow-1">
+                                            <h5 class="card-title mb-1">{{ customer['name'] }}</h5>
+                                            <p class="text-muted small mb-0">
+                                                <i class="bi bi-phone"></i> {{ customer['mobile'] }}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Work Info -->
+                                    <div class="work-info">
+                                        {% if customer['work_type'] %}
+                                            <div class="mb-2">
+                                                <span class="badge bg-info">
+                                                    <i class="bi bi-briefcase"></i> {{ customer['work_type'] }}
+                                                </span>
+                                            </div>
+                                            <div class="mb-2">
+                                                {% if customer['status'] == 'Completed' %}
+                                                    <span class="badge bg-success">
+                                                        <i class="bi bi-check-circle"></i> {{ customer['status'] }}
+                                                    </span>
+                                                {% elif customer['status'] == 'Submitted' %}
+                                                    <span class="badge bg-warning text-dark">
+                                                        <i class="bi bi-clock"></i> {{ customer['status'] }}
+                                                    </span>
+                                                {% else %}
+                                                    <span class="badge bg-danger">
+                                                        <i class="bi bi-hourglass"></i> {{ customer['status'] }}
+                                                    </span>
+                                                {% endif %}
+                                            </div>
+                                        {% else %}
+                                            <div class="mb-2">
+                                                <span class="badge bg-secondary">No Work Assigned</span>
+                                            </div>
+                                        {% endif %}
+
+                                        <small class="text-muted">
+                                            <i class="bi bi-calendar"></i> 
+                                            {% if customer['work_date'] %}
+                                                {{ customer['work_date'][:10] }}
+                                            {% else %}
+                                                {{ customer['created_date'][:10] }}
+                                            {% endif %}
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="card-footer bg-transparent">
+                                    <small class="text-muted">
+                                        <i class="bi bi-person-badge"></i> Created: {{ customer['created_date'][:10] }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
